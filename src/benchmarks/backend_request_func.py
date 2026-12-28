@@ -607,6 +607,7 @@ ASYNC_REQUEST_FUNCS = {
     "tensorrt-llm": async_request_trt_llm,
     "scalellm": async_request_openai_completions,
     "sglang": async_request_openai_completions,
+    "cudaxceed": async_request_openai_completions,
     "trt": async_request_openai_completions_trtllm,
 
 }

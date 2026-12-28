@@ -6,6 +6,7 @@ from src.engines.base_engine import BaseEngine
 from src.engines.vllm_engine import VLLMEngine
 from src.engines.sglang_engine import SGLangEngine
 from src.engines.tensorrt_engine import TensorRTEngine
+from src.engines.cudaxceed_engine import CUDAXceedEngine
 from src.utils.docker_utils import (
     run_docker_command, 
     list_running_containers, 
@@ -25,6 +26,7 @@ class EngineManager:
     ENGINE_TYPES = {
         "vllm": VLLMEngine,
         "sglang": SGLangEngine,
+        "cudaxceed": CUDAXceedEngine,
         # "trt": TensorRTEngine, # TODO: not able to use yet, fix later
         # Add other engine types as they are implemented
     }
@@ -136,7 +138,7 @@ class EngineManager:
                 env_vars = {}
                 
                 # Extract environment variables
-                prefix = "SGL" if engine_type.lower() == "sglang" else engine_type
+                prefix = "SGL" if engine_type.lower() == "sglang" else ("VX" if engine_type.lower() == "cudaxceed" else engine_type)
                 env_vars = extract_container_environment_variables(container_detail, prefix)
                 
                 # Try to get model and engine args from command args
